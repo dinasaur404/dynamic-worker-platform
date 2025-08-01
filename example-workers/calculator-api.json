@@ -1,0 +1,13 @@
+{
+    "compatibilityDate": "2025-01-01",
+    "mainModule": "calc.js",
+    "version": "1.0.0",
+    "modules": {
+      "calc.js": {
+        "js": "export default { async fetch(request, env, ctx) { const url = new URL(request.url); const params = new URLSearchParams(url.search); console.log(`Calculator API called: ${url.pathname}`); if (url.pathname === '/add') { const a = parseFloat(params.get('a') || '0'); const b = parseFloat(params.get('b') || '0'); return new Response(JSON.stringify({ operation: 'add', a, b, result: a + b, worker: 'calculator-api' }), { headers: { 'Content-Type': 'application/json' } }); } if (url.pathname === '/multiply') { const a = parseFloat(params.get('a') || '0'); const b = parseFloat(params.get('b') || '0'); return new Response(JSON.stringify({ operation: 'multiply', a, b, result: a * b, worker: 'calculator-api' }), { headers: { 'Content-Type': 'application/json' } }); } if (url.pathname === '/') { return new Response(JSON.stringify({ message: 'Calculator API', endpoints: ['/add?a=1&b=2', '/multiply?a=3&b=4'], worker: 'calculator-api' }), { headers: { 'Content-Type': 'application/json' } }); } return new Response(JSON.stringify({ error: 'Endpoint not found', available: ['/add?a=1&b=2', '/multiply?a=3&b=4'] }), { status: 404, headers: { 'Content-Type': 'application/json' } }); } }"
+      }
+    },
+    "env": {
+      "WORKER_TYPE": "calculator"
+    }
+  }

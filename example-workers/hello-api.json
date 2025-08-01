@@ -1,0 +1,14 @@
+{
+    "compatibilityDate": "2025-01-01",
+    "mainModule": "index.js",
+    "version": "1.0.0",
+    "modules": {
+      "index.js": {
+        "js": "export default { async fetch(request, env, ctx) { const url = new URL(request.url); console.log(`Hello API called: ${url.pathname}`); if (url.pathname === '/hello') { return new Response(JSON.stringify({ message: 'Hello from dynamic worker!', timestamp: new Date().toISOString(), worker: 'hello-api', path: url.pathname }), { headers: { 'Content-Type': 'application/json' } }); } if (url.pathname === '/greet') { const name = new URL(request.url).searchParams.get('name') || 'World'; return new Response(JSON.stringify({ greeting: `Hello, ${name}!`, worker: 'hello-api' }), { headers: { 'Content-Type': 'application/json' } }); } return new Response(JSON.stringify({ error: 'Not found', available: ['/hello', '/greet?name=YourName'] }), { status: 404, headers: { 'Content-Type': 'application/json' } }); } }"
+      }
+    },
+    "env": {
+      "DEBUG": true,
+      "WORKER_TYPE": "hello-api"
+    }
+  }

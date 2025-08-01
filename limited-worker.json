@@ -1,0 +1,20 @@
+{
+    "compatibilityDate": "2025-01-01",
+    "mainModule": "index.js",
+    "version": "1.0.0",
+    "modules": {
+      "index.js": {
+        "js": "export default { async fetch(request, env, ctx) { const url = new URL(request.url); const start = Date.now(); if (url.pathname === '/slow') { await new Promise(resolve => setTimeout(resolve, 2000)); return new Response(JSON.stringify({ message: 'Slow endpoint completed', duration: Date.now() - start + 'ms', worker: 'limited-worker' }), { headers: { 'Content-Type': 'application/json' } }); } if (url.pathname === '/memory') { const bigArray = new Array(100000).fill('test data'); return new Response(JSON.stringify({ message: 'Memory test', arrayLength: bigArray.length, worker: 'limited-worker' }), { headers: { 'Content-Type': 'application/json' } }); } if (url.pathname === '/error') { throw new Error('Intentional error for testing'); } return new Response(JSON.stringify({ message: 'Limited worker with monitoring', endpoints: ['/slow', '/memory', '/error'], limits: env.LIMITS, worker: 'limited-worker' }), { headers: { 'Content-Type': 'application/json' } }); } }"
+      }
+    },
+    "env": {
+      "LIMITS": "enabled",
+      "WORKER_TYPE": "limited-test"
+    },
+    "limits": {
+      "timeout": 5000,
+      "maxCodeSize": 512000,
+      "maxModules": 10,
+      "maxRequests": 100
+    }
+  }

@@ -1,0 +1,1 @@
+{"compatibilityDate":"2025-01-01","mainModule":"index.js","modules":{"index.js":{"js":"export default { async fetch(request, env, ctx) { await new Promise(resolve => setTimeout(resolve, 10000)); return new Response(\"This should timeout\"); } }"}},"limits":{"timeout":3000},"deployedAt":"2025-08-01T04:57:02.685Z","version":"1.0.0"}
